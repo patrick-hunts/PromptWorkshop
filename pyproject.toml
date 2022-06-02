@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sidequest-timer"
+version = "0.1.0"
+description = "A small CLI tool to track tiny side quests in your spare time."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+  { name = "patrick hunts" }
+]
+dependencies = []
+
+[project.scripts]
+sidequest = "sidequest_timer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
