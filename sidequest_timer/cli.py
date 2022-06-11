@@ -1,8 +1,13 @@
 import argparse
+import os
 from pathlib import Path
+
+from .formatting import format_entries_table, summarise_by_category
+from .storage import append_entry, load_entries
 
 
 DEFAULT_DB_PATH = Path.home() / ".sidequest_timer.json"
+ENV_DB_PATH = "SIDEQUEST_DB_PATH"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -35,24 +40,45 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def resolve_db_path() -> Path:
+    override = os.environ.get(ENV_DB_PATH)
+    if override:
+        return Path(override).expanduser()
+    return DEFAULT_DB_PATH
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
-    # Wiring will be filled in later commits; for now we just echo.
+    db_path = resolve_db_path()
+
     if args.command == "add":
+        entry = append_entry(
+            db_path,
+            description=args.description,
+            category=args.category,
+            minutes=args.minutes,
+        )
         print(
-            f"[planned] add entry: {args.description!r}, "
-            f"category={args.category}, minutes={args.minutes}"
+            f"saved: {entry.description!r} "
+            f"({entry.minutes} min, category={entry.category})"
         )
     elif args.command == "list":
-        print("[planned] list recent entries")
+        entries = load_entries(db_path)
+        if not entries:
+            print("no entries yet")
+            return 0
+        print(format_entries_table(entries))
     elif args.command == "summary":
-        print("[planned] show summary")
+        entries = load_entries(db_path)
+        if not entries:
+            print("no entries yet")
+            return 0
+        print(summarise_by_category(entries))
 
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
