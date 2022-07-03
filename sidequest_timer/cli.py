@@ -1,7 +1,7 @@
 import argparse
-import os
 from pathlib import Path
 
+from .config import expand_db_path, load_config
 from .formatting import format_entries_table, summarise_by_category
 from .storage import append_entry, load_entries
 
@@ -41,10 +41,14 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def resolve_db_path() -> Path:
+    # Environment variable wins, then the config file, and finally the original
+    # default path as a last resort.
     override = os.environ.get(ENV_DB_PATH)
     if override:
         return Path(override).expanduser()
-    return DEFAULT_DB_PATH
+
+    config = load_config()
+    return expand_db_path(config)
 
 
 def main(argv: list[str] | None = None) -> int:
