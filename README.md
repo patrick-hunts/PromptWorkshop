@@ -24,4 +24,20 @@ These commands are not wired up yet, but the intent is:
 - `sidequest list`
 - `sidequest summary --by category`
 
+Configuration
+-------------
+
+By default SideQuestTimer writes to `~/.sidequest_timer.json`. If you prefer to keep things in a different folder you can either:
+
+- Set `SIDEQUEST_DB_PATH` to point at a specific file, or
+- Create a small JSON config file at `~/.sidequest_timer_config.json` with a single `db_path` field.
+
+Example config file:
+
+.. code-block:: json
+
+    {
+      "db_path": "~/notes/sidequests.json"
+    }
+
 Everything is intentionally plain and file-based so it is easy to move around or back up.
