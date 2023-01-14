@@ -1,6 +1,6 @@
-__pycache__/
-.venv/
 AGENTS.md
-.DS_Store
-*.pyc
+__pycache__/
 *.log
+.DS_Store
+.venv/
+*.pyc
